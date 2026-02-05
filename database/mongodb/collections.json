@@ -1,0 +1,252 @@
+{
+    "descripcion": "Colecciones MongoDB para el Sistema de Hospital Psiquiatrico",
+    "base_datos": "hospital_psiquiatrico",
+    "colecciones": {
+        "sesiones_terapia": {
+            "descripcion": "Almacena las sesiones de terapia con notas clinicas detalladas",
+            "indices": [
+                { "campo": "paciente_id", "tipo": 1 },
+                { "campo": "fecha", "tipo": -1 },
+                { "campo": "medico_id", "tipo": 1 }
+            ],
+            "ejemplo": {
+                "_id": "ObjectId('65f1234567890abcdef12345')",
+                "paciente_id": 1,
+                "paciente_nombre": "Juan Carlos Perez Martinez",
+                "medico_id": 2,
+                "tipo_terapia": "Cognitivo-conductual",
+                "fecha": "2026-02-04T10:00:00.000Z",
+                "duracion_minutos": 45,
+                "notas_clinicas": "El paciente muestra mejoria significativa en el manejo de la ansiedad. Durante la sesion se trabajaron tecnicas de respiracion diafragmatica y reestructuracion cognitiva. El paciente reporta mejor calidad de sueno y menor frecuencia de pensamientos intrusivos.",
+                "objetivos": [
+                    "Reducir episodios de ansiedad a menos de 3 por semana",
+                    "Implementar tecnicas de relajacion diariamente",
+                    "Mejorar autoestima mediante ejercicios de autoafirmacion"
+                ],
+                "progreso": "Avance notable. El paciente ha logrado reducir los episodios de ansiedad de 7 a 4 por semana. Muestra mayor consciencia de sus patrones de pensamiento negativos.",
+                "tecnicas_utilizadas": [
+                    "Reestructuracion cognitiva",
+                    "Respiracion diafragmatica",
+                    "Registro de pensamientos automaticos",
+                    "Exposicion gradual a situaciones ansiogenas"
+                ],
+                "estado_emocional": "Mejorado",
+                "proximos_pasos": "Continuar con exposicion gradual a situaciones sociales. Practicar tecnicas de relajacion 2 veces al dia. Programar proxima sesion en una semana.",
+                "created_at": "2026-02-04T10:45:00.000Z",
+                "updated_at": "2026-02-04T10:45:00.000Z"
+            }
+        },
+        "pacientes_completos": {
+            "descripcion": "Documentos sincronizados desde PostgreSQL con informacion completa del paciente",
+            "indices": [
+                { "campo": "postgres_id", "tipo": 1, "unico": true },
+                { "campo": "datos_personales.cedula", "tipo": 1, "unico": true }
+            ],
+            "ejemplo": {
+                "_id": "ObjectId('65f1234567890abcdef12346')",
+                "_type": "paciente_completo",
+                "postgres_id": 1,
+                "datos_personales": {
+                    "cedula": "1723456789",
+                    "nombre_completo": "Juan Carlos Perez Martinez",
+                    "nombre": "Juan Carlos",
+                    "apellido": "Perez Martinez",
+                    "fecha_nacimiento": "1990-05-15",
+                    "genero": "Masculino",
+                    "edad": 35
+                },
+                "contacto": {
+                    "telefono": "0987654321",
+                    "direccion": "Av. Amazonas N45-123 y Naciones Unidas, Quito",
+                    "emergencia": {
+                        "contacto": "Maria Elena Perez",
+                        "telefono": "0998765432"
+                    }
+                },
+                "estado_clinico": {
+                    "estado": "Activo",
+                    "fecha_ingreso": "2025-01-15",
+                    "diagnosticos": [
+                        {
+                            "codigo_cie10": "F41.1",
+                            "nombre": "Trastorno de ansiedad generalizada",
+                            "categoria": "Trastornos de ansiedad",
+                            "fecha_diagnostico": "2025-01-20",
+                            "medico_nombre": "Carlos",
+                            "medico_apellido": "Rodriguez"
+                        },
+                        {
+                            "codigo_cie10": "F32.1",
+                            "nombre": "Episodio depresivo moderado",
+                            "categoria": "Trastornos del humor",
+                            "fecha_diagnostico": "2025-02-05",
+                            "medico_nombre": "Ana",
+                            "medico_apellido": "Martinez"
+                        }
+                    ],
+                    "prescripciones_activas": [
+                        {
+                            "nombre_comercial": "Sertralina",
+                            "nombre_generico": "Sertralina clorhidrato",
+                            "dosis": "50mg",
+                            "frecuencia": "1 vez al dia en la manana",
+                            "fecha_inicio": "2025-01-25",
+                            "instrucciones": "Tomar con alimentos. No suspender abruptamente.",
+                            "medico_nombre": "Carlos Rodriguez"
+                        },
+                        {
+                            "nombre_comercial": "Clonazepam",
+                            "nombre_generico": "Clonazepam",
+                            "dosis": "0.5mg",
+                            "frecuencia": "En caso de crisis de ansiedad (max 2/dia)",
+                            "fecha_inicio": "2025-01-25",
+                            "instrucciones": "Solo usar en caso de crisis. Puede causar somnolencia.",
+                            "medico_nombre": "Carlos Rodriguez"
+                        }
+                    ]
+                },
+                "historial_citas": [
+                    {
+                        "fecha_hora": "2026-02-04T10:00:00.000Z",
+                        "tipo_consulta": "Control",
+                        "estado": "Completada",
+                        "motivo": "Seguimiento mensual",
+                        "medico_nombre": "Carlos",
+                        "medico_apellido": "Rodriguez"
+                    },
+                    {
+                        "fecha_hora": "2026-01-07T14:30:00.000Z",
+                        "tipo_consulta": "Control",
+                        "estado": "Completada",
+                        "motivo": "Revision de medicacion",
+                        "medico_nombre": "Carlos",
+                        "medico_apellido": "Rodriguez"
+                    }
+                ],
+                "metadata": {
+                    "created_at": "2025-01-15T08:30:00.000Z",
+                    "updated_at": "2026-02-04T12:00:00.000Z",
+                    "synced_at": "2026-02-04T12:00:00.000Z",
+                    "source": "postgresql"
+                }
+            }
+        },
+        "medicos_sync": {
+            "descripcion": "Personal medico sincronizado desde PostgreSQL con estadisticas",
+            "indices": [
+                { "campo": "postgres_id", "tipo": 1, "unico": true },
+                { "campo": "especialidad", "tipo": 1 }
+            ],
+            "ejemplo": {
+                "_id": "ObjectId('65f1234567890abcdef12347')",
+                "postgres_id": 1,
+                "cedula": "1712345678",
+                "nombre": "Carlos",
+                "apellido": "Rodriguez Vega",
+                "nombre_completo": "Dr. Carlos Rodriguez Vega",
+                "especialidad": "Psiquiatria",
+                "licencia_profesional": "PSQ-EC-12345",
+                "telefono": "0991234567",
+                "email": "carlos.rodriguez@hospital.com",
+                "estado": "Activo",
+                "estadisticas": {
+                    "total_citas": 156,
+                    "total_prescripciones": 89
+                },
+                "synced_at": "2026-02-04T12:00:00.000Z"
+            }
+        },
+        "evaluaciones_psicologicas": {
+            "descripcion": "Evaluaciones y tests psicologicos aplicados",
+            "indices": [
+                { "campo": "paciente_id", "tipo": 1 },
+                { "campo": "fecha_aplicacion", "tipo": -1 }
+            ],
+            "ejemplo": {
+                "_id": "ObjectId('65f1234567890abcdef12348')",
+                "paciente_id": 1,
+                "paciente_nombre": "Juan Carlos Perez Martinez",
+                "evaluador_id": 3,
+                "evaluador_nombre": "Dra. Ana Martinez",
+                "fecha_aplicacion": "2025-01-18T09:00:00.000Z",
+                "tipo_evaluacion": "Bateria psicologica inicial",
+                "tests_aplicados": [
+                    {
+                        "nombre": "Inventario de Ansiedad de Beck (BAI)",
+                        "puntuacion": 28,
+                        "interpretacion": "Ansiedad moderada",
+                        "rango_normal": "0-7",
+                        "observaciones": "Puntuacion elevada en items relacionados con sintomas somaticos"
+                    },
+                    {
+                        "nombre": "Inventario de Depresion de Beck (BDI-II)",
+                        "puntuacion": 22,
+                        "interpretacion": "Depresion moderada",
+                        "rango_normal": "0-13",
+                        "observaciones": "Predominan items de fatiga y perdida de interes"
+                    },
+                    {
+                        "nombre": "Escala de Autoestima de Rosenberg",
+                        "puntuacion": 18,
+                        "interpretacion": "Autoestima baja",
+                        "rango_normal": "25-30"
+                    }
+                ],
+                "resumen_clinico": "Paciente presenta sintomatologia ansiosa y depresiva de intensidad moderada. Se recomienda abordaje psicoterapeutico cognitivo-conductual combinado con tratamiento farmacologico.",
+                "recomendaciones": [
+                    "Iniciar psicoterapia individual semanal",
+                    "Evaluacion psiquiatrica para medicacion",
+                    "Reevaluacion en 3 meses"
+                ],
+                "proxima_evaluacion": "2025-04-18",
+                "created_at": "2025-01-18T11:00:00.000Z"
+            }
+        },
+        "historial_clinico": {
+            "descripcion": "Registro cronologico de eventos clinicos del paciente",
+            "indices": [
+                { "campo": "paciente_id", "tipo": 1 },
+                { "campo": "fecha", "tipo": -1 }
+            ],
+            "ejemplo": {
+                "_id": "ObjectId('65f1234567890abcdef12349')",
+                "paciente_id": 1,
+                "tipo_evento": "CAMBIO_MEDICACION",
+                "fecha": "2025-03-15T14:00:00.000Z",
+                "descripcion": "Aumento de dosis de Sertralina",
+                "detalles": {
+                    "medicamento": "Sertralina",
+                    "dosis_anterior": "50mg",
+                    "dosis_nueva": "75mg",
+                    "motivo": "Respuesta parcial al tratamiento inicial",
+                    "medico_responsable": "Dr. Carlos Rodriguez"
+                },
+                "notas": "Paciente tolero bien la dosis inicial. Se aumenta para mejor control de sintomas.",
+                "created_by": "Dr. Carlos Rodriguez",
+                "created_at": "2025-03-15T14:30:00.000Z"
+            }
+        }
+    },
+    "comandos_mongo": {
+        "crear_indices": [
+            "db.sesiones_terapia.createIndex({ paciente_id: 1 })",
+            "db.sesiones_terapia.createIndex({ fecha: -1 })",
+            "db.pacientes_completos.createIndex({ postgres_id: 1 }, { unique: true })",
+            "db.pacientes_completos.createIndex({ 'datos_personales.cedula': 1 })",
+            "db.medicos_sync.createIndex({ postgres_id: 1 }, { unique: true })"
+        ],
+        "consultas_ejemplo": [
+            "// Obtener sesiones de un paciente",
+            "db.sesiones_terapia.find({ paciente_id: 1 }).sort({ fecha: -1 })",
+            "",
+            "// Buscar pacientes con diagnostico especifico",
+            "db.pacientes_completos.find({ 'estado_clinico.diagnosticos.codigo_cie10': 'F41.1' })",
+            "",
+            "// Obtener estadisticas de sesiones por tipo",
+            "db.sesiones_terapia.aggregate([",
+            "  { $group: { _id: '$tipo_terapia', total: { $sum: 1 } } },",
+            "  { $sort: { total: -1 } }",
+            "])"
+        ]
+    }
+}
